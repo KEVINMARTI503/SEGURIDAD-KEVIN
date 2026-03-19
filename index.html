@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python TaskMaster - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Menú Lateral (Sidebar) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-icon"><i class="fab fa-python"></i></div>
+                <span class="brand-text">PythonTaskMaster</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-tasks"></i> <span>Mis Tareas</span></a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> <span>Calendario</span></a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> <span>Estadísticas</span></a></li>
+                    <li><a href="#"><i class="fas fa-code"></i> <span>Proyectos Python</span></a></li>
+                    <li class="divider"></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> <span>Configuración</span></a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> <span>Ayuda</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div class="user-details">
+                        <p class="user-name">Usuario Python</p>
+                        <p class="user-role">Desarrollador</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar tareas...">
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="add-task-btn"><i class="fas fa-plus"></i> Nueva Tarea</button>
+                </div>
+            </header>
+
+            <div class="container">
+                <div class="dashboard-welcome">
+                    <h1>¡Hola de nuevo!</h1>
+                    <p>Aquí tienes el resumen de tus deberes de Python.</p>
+                </div>
+
+                <!-- Resumen de estadísticas -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon icon-blue"><i class="fas fa-clipboard-list"></i></div>
+                        <div class="stat-info">
+                            <h3>Total</h3>
+                            <p id="total-tasks">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-green"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <h3>Completadas</h3>
+                            <p id="completed-tasks">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon icon-orange"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <h3>Pendientes</h3>
+                            <p id="pending-tasks">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lista de tareas -->
+                <div class="tasks-container">
+                    <div class="tasks-header">
+                        <h2>Lista de Tareas</h2>
+                        <div class="tasks-filters">
+                            <select class="filter-select" id="status-filter">
+                                <option value="all">Todos los estados</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En Progreso">En Progreso</option>
+                                <option value="Completada">Completada</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="tasks-list" id="tasks-list">
+                        <!-- Las tareas se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para Añadir/Editar Tarea -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Nueva Tarea</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label for="task-title">Título</label>
+                    <input type="text" id="task-title" required placeholder="Ej: Aprender Decoradores">
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Descripción</label>
+                    <textarea id="task-desc" rows="3" placeholder="¿Qué necesitas hacer?"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-priority">Prioridad</label>
+                        <select id="task-priority">
+                            <option value="Alta">Alta</option>
+                            <option value="Media" selected>Media</option>
+                            <option value="Baja">Baja</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-status">Estado</label>
+                        <select id="task-status">
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="En Progreso">En Progreso</option>
+                            <option value="Completada">Completada</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
